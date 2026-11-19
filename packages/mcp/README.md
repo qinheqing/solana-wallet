@@ -33,6 +33,7 @@ Requires Node.js 20 or later.
 | Env var | Default | Description |
 |---|---|---|
 | `SOLWALLET_CLUSTER` | `devnet` | `devnet` / `testnet` / `mainnet-beta` or any RPC URL (Helius, QuickNode, `http://127.0.0.1:8899`, …). Every tool also takes a `cluster` argument. |
+| `SOLWALLET_PRELOAD_WALLETS` | — | Default wallets loaded at startup, as a JSON array: `[{"name":"tester","mnemonic":"word1 … word12"}]` or `[{"name":"ci","keyfileJson":"[17,168,…]"}]` (optional `derivationPath`, `passphrase`). Survives server restarts. Bad entries are reported on stderr and skipped. **Test wallets only** — the secret sits in the environment in clear text. |
 
 ## What it can do
 

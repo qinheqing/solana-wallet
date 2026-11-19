@@ -55,6 +55,8 @@ export const SERVER_INSTRUCTIONS = [
 export interface McpServerOptions {
   /** Test seam: custom ClusterConnection factory (fake RPC in tests). */
   connectionFactory?: (clusterOrUrl: string) => ReturnType<ConnectionManager["get"]>;
+  /** Pre-filled wallet store (cli.ts preloads default wallets into it). */
+  store?: WalletStore;
 }
 
 export function buildMcpServer(options: McpServerOptions = {}): McpServer {
@@ -65,7 +67,7 @@ export function buildMcpServer(options: McpServerOptions = {}): McpServer {
     },
   );
 
-  const store = new WalletStore();
+  const store = options.store ?? new WalletStore();
   const connections = new ConnectionManager(options.connectionFactory);
   const sanitize = makeSanitizer(store);
 
